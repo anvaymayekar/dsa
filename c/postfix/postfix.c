@@ -7,7 +7,7 @@
 #include <string.h>
 
 int main() {
-    char* expressions[] = {"a+b/((d-c)^(5*4))", "a^b^c", "a+b*c",
+    char *expressions[] = {"a+b/((d-c)^(5*4))", "a^b^c", "a+b*c",
                            "((a+b)*c-d)/e"};
 
     char postfix[MAX];
@@ -23,8 +23,8 @@ int main() {
     return 0;
 }
 
-Stack* create_stack() {
-    Stack* stack = malloc(sizeof(Stack));
+Stack *create_stack() {
+    Stack *stack = malloc(sizeof(Stack));
     if (!stack) return NULL;
 
     stack->capacity = MAX;
@@ -37,7 +37,7 @@ Stack* create_stack() {
     return stack;
 }
 
-void clear_stack(Stack** stack) {
+void clear_stack(Stack **stack) {
     if (*stack) {
         free((*stack)->data);
         free(*stack);
@@ -45,23 +45,23 @@ void clear_stack(Stack** stack) {
     }
 }
 
-bool is_empty(Stack* stack) { return stack->size == 0; }
+bool is_empty(Stack *stack) { return stack->size == 0; }
 
-bool is_full(Stack* stack) { return stack->size == stack->capacity; }
+bool is_full(Stack *stack) { return stack->size == stack->capacity; }
 
-bool push(Stack* stack, char element) {
+bool push(Stack *stack, char element) {
     if (!stack || is_full(stack)) return false;
 
     stack->data[stack->size++] = element;
     return true;
 }
-char pop(Stack* stack) {
+char pop(Stack *stack) {
     if (!stack || is_empty(stack)) return '\0';
 
     return stack->data[--stack->size];
 }
 
-char peek(Stack* stack) {
+char peek(Stack *stack) {
     if (!stack) return '\0';
 
     return stack->data[stack->size - 1];
@@ -82,9 +82,9 @@ int precedence(char op) {
     }
 }
 
-bool infix_to_postfix(char* infix, char* postfix) {
+bool infix_to_postfix(char *infix, char *postfix) {
     if (!infix || !postfix) return false;
-    Stack* stack = create_stack();
+    Stack *stack = create_stack();
     size_t j = 0;
     for (size_t i = 0; *(infix + i); i++) {
         char c = *(infix + i);
@@ -107,7 +107,7 @@ bool infix_to_postfix(char* infix, char* postfix) {
                 *(postfix + j++) = pop(stack);
             }
             if (is_empty(stack)) return false; /* mismatched parentheses */
-            pop(stack); /* removes '(' */
+            pop(stack);                        /* removes '(' */
         } else if (precedence(c) > 0) {
             /* handle operator precedence and associativity */
             while (!is_empty(stack) &&
@@ -115,8 +115,9 @@ bool infix_to_postfix(char* infix, char* postfix) {
                 char top = peek(stack);
                 int top_prec = precedence(top);
                 int cur_prec = precedence(c);
-                
-                /* pop if: higher precedence OR (same precedence AND left-associative) */
+
+                /* pop if: higher precedence OR (same precedence AND
+                 * left-associative) */
                 if (top_prec > cur_prec || (top_prec == cur_prec && c != '^')) {
                     if (j >= MAX - 1) return false;
                     *(postfix + j++) = pop(stack);
@@ -133,12 +134,10 @@ bool infix_to_postfix(char* infix, char* postfix) {
     /* pop remaining operators */
     while (!is_empty(stack)) {
         char op = pop(stack);
-        if (op == '(' || j >= MAX - 1)
-            return false;
+        if (op == '(' || j >= MAX - 1) return false;
         *(postfix + j++) = op;
     }
     *(postfix + j) = '\0';
     clear_stack(&stack);
     return true;
-
 }
