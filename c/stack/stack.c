@@ -5,7 +5,7 @@
 #include <stdlib.h>
 
 int main() {
-    Stack* st = create_stack(10);
+    Stack *st = create_stack(10);
     push(st, 1);
     push(st, 2);
     push(st, 3);
@@ -17,14 +17,14 @@ int main() {
     return 0;
 }
 
-Stack* create_stack(int capacity) {
+Stack *create_stack(int capacity) {
     if (capacity <= 0) return NULL;
 
     if (capacity > MAX) {
         printf("trimming the capacity to %d...\n", MAX);
         capacity = MAX;
     }
-    Stack* stack = malloc(sizeof(Stack));
+    Stack *stack = malloc(sizeof(Stack));
     if (!stack) {
         printf("Stack initialization failed!\n");
         return NULL;
@@ -41,7 +41,7 @@ Stack* create_stack(int capacity) {
     return stack;
 }
 
-void clear_stack(Stack* stack) {
+void clear_stack(Stack *stack) {
     if (stack) {
         free(stack->data);
         free(stack);
@@ -51,13 +51,13 @@ void clear_stack(Stack* stack) {
     printf("Failed to clear stack\n");
 }
 
-bool is_empty(Stack* stack) { return stack ? (stack->size == 0) : true; }
+bool is_empty(Stack *stack) { return stack ? (stack->size == 0) : true; }
 
-bool is_full(Stack* stack) {
+bool is_full(Stack *stack) {
     return stack ? (stack->capacity == stack->size) : false;
 }
 
-bool push(Stack* stack, int element) {
+bool push(Stack *stack, int element) {
     if (!stack || is_full(stack)) {
         if (stack) printf("Stack Overflow!\n");
         return false;
@@ -67,7 +67,7 @@ bool push(Stack* stack, int element) {
     return true;
 }
 
-int pop(Stack* stack) {
+int pop(Stack *stack) {
     if (!stack || is_empty(stack)) {
         if (stack) printf("Stack empty!\n");
         return INT_MIN;
@@ -77,7 +77,7 @@ int pop(Stack* stack) {
     return value;
 }
 
-int peek(Stack* stack) {
+int peek(Stack *stack) {
     if (!stack || is_empty(stack)) {
         if (stack) printf("Stack is empty!");
         return false;
@@ -85,7 +85,7 @@ int peek(Stack* stack) {
     return stack->data[stack->size - 1];
 }
 
-void display(Stack* stack) {
+void display(Stack *stack) {
     if (!stack || is_empty(stack)) {
         if (stack) printf("Stack empty!\n");
         return;
