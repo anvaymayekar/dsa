@@ -106,15 +106,17 @@ bool infix_to_postfix(char* infix, char* postfix) {
 
                 *(postfix + j++) = pop(stack);
             }
-            if (is_empty(stack)) return false;
-            pop(stack);
+            if (is_empty(stack)) return false; /* mismatched parentheses */
+            pop(stack); /* removes '(' */
         } else if (precedence(c) > 0) {
+            /* handle operator precedence and associativity */
             while (!is_empty(stack) &&
                    precedence(peek(stack)) >= precedence(c) && c != '^') {
                 char top = peek(stack);
                 int top_prec = precedence(top);
                 int cur_prec = precedence(c);
-
+                
+                /* pop if: higher precedence OR (same precedence AND left-associative) */
                 if (top_prec > cur_prec || (top_prec == cur_prec && c != '^')) {
                     if (j >= MAX - 1) return false;
                     *(postfix + j++) = pop(stack);
@@ -124,16 +126,19 @@ bool infix_to_postfix(char* infix, char* postfix) {
             }
             if (!push(stack, c)) return false;
         } else {
-            return false;
+            return false; /* invalid character */
         }
     }
+
+    /* pop remaining operators */
     while (!is_empty(stack)) {
         char op = pop(stack);
         if (op == '(' || j >= MAX - 1)
-            return false; /* Mismatched parentheses */
+            return false;
         *(postfix + j++) = op;
     }
     *(postfix + j) = '\0';
     clear_stack(&stack);
     return true;
+
 }
